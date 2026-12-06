@@ -768,6 +768,65 @@
       </section>
 
       <!-- Sección Confirmación de Asistencia -->
+            <section id="seccion-confirmacion" style="margin-top: 28px; padding-top: 22px; border-top: 1px solid #dcd4c6;">
+        <p class="subtitulo" style="margin-bottom: 6px;">Confirmar Asistencia</p>
+
+        <!-- Aviso cuando faltan 5 días o menos (la boda aún no pasa) -->
+        <div id="avisoPocosDiasRsvp" class="aviso-cierre-rsvp">
+          El plazo para confirmar asistencia ha finalizado (faltan 5 días o menos para la boda).
+        </div>
+
+        <!-- Aviso cuando la fecha de la boda ya pasó -->
+        <div id="avisoBodaPasadaRsvp" class="aviso-cierre-rsvp">
+          Nuestra boda ya se celebró, por lo que el formulario de confirmación ya no está disponible.
+        </div>
+
+        <a id="enlaceAbrirFormulario" href="#confirmar-asistencia" onclick="alternarFormularioBoda(event)" style="
+          display: inline-block;
+          color: #2f5d46;
+          font-size: 14px;
+          text-decoration: underline;
+          margin-bottom: 10px;
+          cursor: pointer;">
+          Abrir formulario de confirmación
+        </a>
+
+        <div id="contenedorFormularioBoda" style="display: none;">
+          <form id="formConfirmacion" class="form-boda" onsubmit="enviarConfirmacion(event)">
+            <div class="campo-boda">
+              <label for="nombreInvitado">Nombre del invitado *</label>
+              <input type="text" id="nombreInvitado" name="nombre" required placeholder="Ej. Laura Gómez">
+            </div>
+
+            <div class="campo-boda">
+              <label for="asisteInvitado">¿Asistes? *</label>
+              <select id="asisteInvitado" name="asiste" required onchange="ajustarCuposPorAsistencia()">
+                <option value="">Selecciona una opción</option>
+                <option value="Sí">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="campo-boda">
+              <label for="cuposInvitado">Cupos *</label>
+              <input type="number" id="cuposInvitado" name="cupos" min="1" max="5" value="1" required oninput="validarCuposEnVivo()">
+            </div>
+
+            <div class="campo-boda">
+              <label for="mensajeInvitado">Mensaje (Opcional)</label>
+              <textarea id="mensajeInvitado" name="mensaje" rows="3" placeholder="Escribe un mensaje o dedicatoria..."></textarea>
+            </div>
+
+            <button type="submit" id="btnEnviarConfirmacion" class="btn-enviar-boda">
+              Enviar confirmación
+            </button>
+
+            <p id="estadoConfirmacion" class="estado-envio"></p>
+          </form>
+        </div>
+      </section>
+
+      
 
     <!-- Reproductor de música -->
     <audio id="audioBoda" src="./CancionBoda.mp3" autoplay loop preload="auto"></audio>
